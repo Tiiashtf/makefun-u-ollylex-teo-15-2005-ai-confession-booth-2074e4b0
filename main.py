@@ -14,6 +14,9 @@ CONFESSION = (
 
 
 def main() -> None:
+    # Gate guard: one sentence, 1-200 characters, before writing.
+    assert 1 <= len(CONFESSION) <= 200
+    assert CONFESSION.endswith(".") and CONFESSION.count(".") == 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(CONFESSION + "\n")
